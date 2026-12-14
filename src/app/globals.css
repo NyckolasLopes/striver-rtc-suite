@@ -1,26 +1,240 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-void: #060908;
+  --color-charcoal: #0b110f;
+  --color-graphite: #111a16;
+  --color-slate: #1a2721;
+  --color-iron: #26382f;
+
+  --color-chalk: #e9f2ec;
+  --color-pearl: #b7c8be;
+  --color-fog: #879c90;
+  --color-ash: #5c7065;
+
+  --color-striver-green: #6be149;
+  --color-striver-glow: #39b924;
+  --color-striver-deep: #071f18;
+
+  --surface-canvas: var(--color-void);
+  --surface-panel: var(--color-charcoal);
+  --surface-card: var(--color-graphite);
+  --surface-elevated: var(--color-slate);
+
+  --border-panel: rgba(183, 200, 190, 0.12);
+  --border-card: rgba(183, 200, 190, 0.16);
+  --border-card-hover: rgba(183, 200, 190, 0.32);
+  --border-pill: rgba(183, 200, 190, 0.28);
+  --border-ghost: rgba(135, 156, 144, 0.42);
+  --border-input: rgba(135, 156, 144, 0.45);
+
+  --gradient-webgl-aurora: radial-gradient(
+    circle at 50% 88%,
+    rgba(107, 225, 73, 0.28) 0%,
+    rgba(34, 139, 59, 0.14) 38%,
+    rgba(7, 31, 24, 0.06) 62%,
+    rgba(6, 9, 8, 0) 80%
+  );
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-void: var(--color-void);
+  --color-charcoal: var(--color-charcoal);
+  --color-graphite: var(--color-graphite);
+  --color-slate: var(--color-slate);
+  --color-iron: var(--color-iron);
+  --color-chalk: var(--color-chalk);
+  --color-pearl: var(--color-pearl);
+  --color-fog: var(--color-fog);
+  --color-ash: var(--color-ash);
+  --color-striver-green: var(--color-striver-green);
+  --color-striver-glow: var(--color-striver-glow);
+  --color-striver-deep: var(--color-striver-deep);
+  --font-sans: var(--font-display), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: var(--font-editorial), Georgia, serif;
+  --font-mono: var(--font-terminal), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-void);
+  color: var(--color-pearl);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-void);
+  color: var(--color-pearl);
+  font-family: var(--font-display), -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.font-display-tight {
+  font-family: var(--font-display), sans-serif;
+  letter-spacing: -0.045em;
+  line-height: 1.01;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial), Georgia, serif;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.font-terminal {
+  font-family: var(--font-terminal), monospace;
+}
+
+.surface-panel {
+  background-color: var(--surface-panel);
+  border: 1px solid var(--border-panel);
+  border-radius: 10px;
+}
+
+.surface-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-card);
+  border-radius: 10px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.surface-card:hover {
+  border-color: var(--border-card-hover);
+}
+
+.eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--color-void);
+  border: 1px solid var(--border-pill);
+  border-radius: 3px;
+  padding: 5px 10px;
+  font-family: var(--font-terminal), monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-pearl);
+}
+
+.btn-pill-chalk {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--color-chalk);
+  color: var(--color-void);
+  border-radius: 22px;
+  padding: 5px 16px 5px 6px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+  cursor: pointer;
+}
+
+.btn-pill-chalk:hover {
+  background-color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-pill-chalk .btn-circle {
+  width: 29px;
+  height: 29px;
+  border-radius: 9999px;
+  background-color: var(--color-striver-green);
+  color: var(--color-striver-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.btn-ghost-pearl {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: transparent;
+  border: 1px solid var(--border-ghost);
+  color: var(--color-pearl);
+  border-radius: 3px;
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  cursor: pointer;
+}
+
+.btn-ghost-pearl:hover {
+  background-color: var(--color-slate);
+  border-color: var(--color-pearl);
+  color: var(--color-chalk);
+}
+
+.chromatic-link {
+  color: var(--color-pearl);
+  border-bottom: 1px solid var(--color-striver-green);
+  padding-bottom: 2px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.chromatic-link:hover {
+  color: var(--color-chalk);
+  border-bottom-color: var(--color-striver-glow);
+}
+
+.striver-input {
+  width: 100%;
+  background-color: var(--color-graphite);
+  border: 1px solid var(--border-input);
+  border-radius: 3px;
+  padding: 9px 12px;
+  font-size: 14px;
+  color: var(--color-chalk);
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.striver-input::placeholder {
+  color: var(--color-ash);
+}
+
+.striver-input:focus {
+  border-color: var(--color-striver-green);
+  background-color: #0e1612;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-void);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-iron);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ash);
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-sheet {
+    box-shadow: none !important;
+    border: 1px solid #000000 !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
 }

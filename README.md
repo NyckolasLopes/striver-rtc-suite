@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Striver RTC Suite · Reforma Tributária (LC 214/2025)
 
-## Getting Started
+Painel Web unificado com a identidade visual **Striver Dev** (`striverdev.vercel.app`) para os projetos públicos da **Receita Federal** referentes à Reforma Tributária do Consumo (Calculadora RTC):
 
-First, run the development server:
+- **Regime Regular** ([`ReceitaFederal/calculadora-rtc-regime-regular`](https://github.com/ReceitaFederal/calculadora-rtc-regime-regular)) — Cálculo de CBS, IBS Estadual, IBS Municipal e Imposto Seletivo (IS), geração do grupo XML `<IBSCBS>` e payload JSON para `POST /api/calculadora/regime-geral`.
+- **Simples Nacional** ([`ReceitaFederal/calculadora-rtc-simples-nacional`](https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional)) — Enquadramento nos Anexos I–V, cálculo de alíquota efetiva, apuração por dentro do DAS vs. regime híbrido e payload JSON para `POST /api/calculadora/observabilidade/simples-nacional`.
+- **Gerador de DANFSe** ([`ReceitaFederal/calculadora-rtc-gerador-danfse`](https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse)) — Leitura de XML NFS-e, pré-visualização imprimível da DANFSe (com suporte a `stc` e `canhoto`) e integração via proxy para geração de PDF oficial no serviço Go (`POST /api/danfse`).
+
+## Stack
+
+- **Next.js** (App Router) + **React** + **TypeScript**
+- **Tailwind CSS v4** com tokens visuais Striver Dev (`#060908`, `#111a16`, `#6be149`, `Inter Tight`, `Instrument Serif`, `JetBrains Mono`)
+- **API Proxy** (`/api/proxy`) para comunicação sem CORS com os microsserviços Java/Go da Receita Federal
+
+## Como executar localmente
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Acesse `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Modo Motor Local vs. APIs Oficiais
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Por padrão, o painel executa o **Motor Local (LC 214/2025)** no navegador. Caso esteja rodando os repositórios oficiais da Receita Federal localmente (portas `8080`, `8082` e `8081`), clique em **APIs** no cabeçalho para configurar os endpoints e testar diretamente nos microsserviços Java/Go.
